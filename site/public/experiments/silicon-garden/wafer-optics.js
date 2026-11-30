@@ -96,13 +96,13 @@
       vec3 color;
       if (ember > .5) {
         vec2 st=vec2(uv.x,1.-uv.y);
-        vec2 normal=normalize(p+vec2(.0001));
-        float lit=.5+.5*dot(normal,normalize(vec2(tilt.y+.16,.68)));
-        float sheen=pow(lit,3.)*(.22+.43*foil)*(1.1-.30*tilt.x);
-        vec2 stepUv=normal*(.0006+.0018*depth);
+        float band=p.x+.36*p.y+tilt.y*.48-.12;
+        float sheen=exp(-pow(band*5.2,2.))*(.19+.34*foil)*(1.1-.3*tilt.x);
+        vec2 footprint=vec2(.22,.40)*blur;
         vec3 base=texture2D(etched,st).rgb;
-        vec3 halo=.5*(texture2D(etched,st-stepUv).rgb+texture2D(etched,st+stepUv).rgb);
-        color=base*(.85+sheen)+.58*bloom*max(halo-.25,0.);
+        vec3 soft=.5*(texture2D(etched,st-footprint).rgb+texture2D(etched,st+footprint).rgb);
+        color=mix(base,soft,.38)*(.91+sheen)+sheen*vec3(.14,.14,.16)
+              +bloom*.35*max(soft-.42,0.);
       } else if (prism > .5) {
         vec3 centre = prismSurface(uv);
         vec2 footprint = vec2(.19,.45)*blur;
@@ -122,7 +122,7 @@
       color += (holoHash(gl_FragCoord.xy + vec2(phase * 17., phase * 31.)) - .5) * grain;
       float edge = smoothstep(.482,.493,rim);
       color = mix(color, mix(vec3(.19,.24,.26) + color * .3,vec3(.55)+color*.32,silver), edge);
-      if(ember>.5)color*=1.-.78*smoothstep(.47,.496,rim);
+      if(ember>.5)color=mix(color,vec3(.40,.44,.49),smoothstep(.490,.496,rim)*.76);
       gl_FragColor = vec4(color,mask);
     }`;
 

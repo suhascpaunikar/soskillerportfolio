@@ -71,78 +71,39 @@ function buildEmberTree(hash) {
  return {points:new Float32Array(points),hairs:new Float32Array(hairs),links:new Float32Array(links)};
 }
 
-// Build the galaxy once in wafer coordinates so the stars and dust remain
-// anchored to the etched surface as the camera and specular light move.
+// Repeating reticle fields are separated by dark dicing streets. The oxide
+// color varies across the disc while the metal layout repeats in every die.
 function makeOrbitWafer(hash){
  const tile=document.createElement('canvas');
  tile.width=tile.height=1200;
- const c=tile.getContext('2d'),radius=594,tau=Math.PI*2;
- function glow(r,stops){
-  const gradient=c.createRadialGradient(0,0,0,0,0,r);
-  for(const [p,color] of stops)gradient.addColorStop(p,color);
-  c.fillStyle=gradient;c.fillRect(-r,-r,2*r,2*r);
- }
- function cloud(rgb){
-  const sprite=document.createElement('canvas');sprite.width=sprite.height=64;
-  const g=sprite.getContext('2d'), fade=g.createRadialGradient(32,32,0,32,32,32);
-  for(const [p,a] of [[0,.95],[.20,.76],[.52,.30],[1,0]])fade.addColorStop(p,'rgba('+rgb+','+a+')');
-  g.fillStyle=fade;g.fillRect(0,0,64,64);
-  return sprite;
- }
- const gas=[cloud('119,156,246'),cloud('210,196,233'),cloud('224,160,98'),cloud('201,111,161')];
- const dust=cloud('12,11,22');
- function spiral(t,arm){
-  return .25+arm*Math.PI + 3.55*Math.log(1+6.4*t)+.10*Math.sin(9*t+arm);
- }
- function spread(i,salt){
-  return hash(i,salt)+hash(i,salt+1)+hash(i,salt+2)-1.5;
- }
- function deposit(sprite,r,angle,width,alpha){
-  const x=Math.cos(angle)*r*radius,y=Math.sin(angle)*r*radius;
-  c.globalAlpha=alpha;c.drawImage(sprite,x-width,y-width,2*width,2*width);
- }
- c.save();c.translate(600,600);c.beginPath();c.arc(0,0,radius,0,tau);c.clip();
- c.fillStyle='#080d19';c.fillRect(-600,-600,1200,1200);
- glow(radius,[[0,'#907069'],[.13,'#625062'],[.35,'#313249'],[.69,'#182238'],[1,'#090e19']]);
- c.globalCompositeOperation='screen';
- // Broad interstellar haze and broken spurs soften the spaces between arms.
- for(let i=0;i<2400;i++){
-  const t=hash(i,125),arm=i%2,r=.04+.90*t;
-  const spur=.36+.27*Math.sin(10*t+arm);
-  const angle=spiral(t,arm)+spur+spread(i,131)*.49;
-  deposit(gas[t<.32?2:0],r,angle,19+hash(i,136)*27,.036*(1-.5*t));
- }
- for(let i=0;i<5400;i++){
-  const arm=i%2,t=Math.pow(hash(i,31),.87),r=.035+.95*t;
-  const width=10+hash(i,38)*21+(1-t)*12;
-  const angle=spiral(t,arm)+spread(i,72)*(.23+.35*t);
-  const palette=t<.26?2:hash(i,44)<.13?3:hash(i,46)<.24?1:0;
-  const clump=.62+.38*Math.cos(24*t+arm*3+.7*Math.sin(15*t));
-  deposit(gas[palette],r,angle,width,(.050+.16*hash(i,51))*clump*(1-.62*t));
- }
- c.globalCompositeOperation='source-over';
- for(let i=0;i<1850;i++){
-  const t=.04+.93*hash(i,81),arm=i%2;
-  const angle=spiral(t,arm)-.17+.06*Math.sin(t*19+arm)+spread(i,84)*.105;
-  deposit(dust,t,angle,4+13*hash(i,90),.08+.13*hash(i,91));
- }
- c.globalAlpha=1;c.globalCompositeOperation='screen';
- glow(radius*.34,[[0,'#fff4d9'],[.08,'#ffe5b4'],[.25,'#d39d6b'],[.56,'#7b484640'],[1,'#33233700']]);
- const starColors=['#b1ceff','#dae6ff','#e5cce0','#ffdaac'];
- for(let i=0;i<30000;i++){
-  const field=i%4===0,t=Math.sqrt(hash(i,101));
-  const angle=field?hash(i,103)*tau:spiral(t,i%2)+spread(i,104)*.38;
-  const x=radius*t*Math.cos(angle),y=radius*t*Math.sin(angle);
-  const flux=hash(i,110),size=.55+1.1*flux**5;
-  c.globalAlpha=(field?.18:.35)+flux*.52;
-  c.fillStyle=starColors[Math.floor(hash(i,113)*4)];
-  c.fillRect(x,y,size,size);
-  if(flux>.9985){
-   c.globalAlpha=.53;c.drawImage(gas[t<.35?2:0],x-5,y-5,10,10);
-   c.globalAlpha=.94;c.fillRect(x,y,1.9,1.9);
+ const c=tile.getContext('2d'),radius=594;
+ c.save();c.translate(600,600);
+ c.beginPath();c.arc(0,0,radius,0,Math.PI*2);c.clip();
+ c.fillStyle='#222a39';c.fillRect(-600,-600,1200,1200);
+ const pitchX=54,pitchY=42;
+ for(let row=-15;row<=14;row++)for(let col=-12;col<=11;col++){
+  const x=col*pitchX,y=row*pitchY;
+  const band=(x+.34*y)/radius;
+  const copper=Math.exp(-(((band-.19)*3.6)**2));
+  const cobalt=Math.exp(-(((band+.47)*3.1)**2));
+  const sheen=.84+.18*hash(row,col,22);
+  const rgb=[47+118*copper-10*cobalt,65+35*copper+21*cobalt,85-21*copper+48*cobalt];
+  function layer(gain){
+   return 'rgb('+rgb.map(v=>Math.min(255,Math.round(v*gain*sheen))).join(',')+')';
   }
+  c.fillStyle=layer(1);c.fillRect(x+1.4,y+1.4,51.2,39.2);
+  c.fillStyle=layer(1.19);c.fillRect(x+3,y+4,24,26);
+  c.fillStyle=layer(.70);c.fillRect(x+29,y+4,20,17);
+  c.fillStyle=layer(.80);c.fillRect(x+3,y+32,46,5);
+  c.fillStyle=layer(.91);
+  for(let k=0;k<8;k++)c.fillRect(x+4,y+6+k*3,22,.9);
+  c.fillStyle=layer(1.32);
+  for(let k=0;k<5;k++)c.fillRect(x+30+k*3.6,y+5,.9,14);
+  c.fillStyle='#bb9366';c.fillRect(x+28,y+23,22,1);
+  for(let k=0;k<5;k++)c.fillRect(x+29+k*4.2,y+24,2.5,4.8);
+  c.fillStyle='#bfcbdb55';c.fillRect(x+1.7,y+1.7,50.5,.9);
  }
- c.globalCompositeOperation='source-over';c.globalAlpha=1;
- c.lineWidth=1.8;c.strokeStyle='#7588a5';c.beginPath();c.arc(0,0,radius-1,0,tau);c.stroke();
- c.restore();return tile;
+ c.strokeStyle='#a8b6ca';c.lineWidth=2;c.beginPath();
+ c.arc(0,0,radius-1,0,2*Math.PI);c.stroke();c.restore();
+ return tile;
 }
