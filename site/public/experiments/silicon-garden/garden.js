@@ -192,7 +192,8 @@ function youngGeometry(progress,variety){
  const plant=youngPlant(progress,variety), points=[],hairs=[],links=[];
  function put(list,p,shade,seed){
   const color=variety==='ember'?emberLeafColor(seed,p[1]):variety==='prism'?prismColor(...p,seed):variety==='silver'?[1,1,1]:[.42+.54*seed,.81+.18*seed,1];
-  list.push(...p,...color.map(v=>v*shade),seed,0);
+  const scale=variety==='ember'?EMBER_TREE_SCALE:1;
+  list.push(p[0]*scale,p[1]*scale,p[2]*scale,...color.map(v=>v*shade),seed,0);
  }
  function line(list,a,b,shade,seed){
   put(list,a,shade,seed);put(list,b,shade,seed);

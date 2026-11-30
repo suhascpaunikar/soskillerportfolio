@@ -1,3 +1,5 @@
+const EMBER_TREE_SCALE=1.5;
+
 function emberLeafColor(seed,height) {
  const warm=height<115?.40:.12;
  if(seed<warm*.24)return [1,.81,.53];
@@ -12,7 +14,7 @@ function buildEmberTree(hash) {
  let seed=0;
  const random=()=>hash(++seed,403);
  function put(buffer,p,color,gain,birth) {
-  buffer.push(...p,color[0]*gain,color[1]*gain,color[2]*gain,random(),birth);
+  buffer.push(p[0]*EMBER_TREE_SCALE,p[1]*EMBER_TREE_SCALE,p[2]*EMBER_TREE_SCALE,color[0]*gain,color[1]*gain,color[2]*gain,random(),birth);
  }
  const bark=[.19,.26,.28];
  // A tapered bundle of strands follows each fork. Terminal forks carry
@@ -69,37 +71,78 @@ function buildEmberTree(hash) {
  return {points:new Float32Array(points),hairs:new Float32Array(hairs),links:new Float32Array(links)};
 }
 
-// Pigment and groove spacing are fixed to the wafer. The WebGL material
-// lights this procedural etching using the current viewing direction.
+// Build the galaxy once in wafer coordinates so the stars and dust remain
+// anchored to the etched surface as the camera and specular light move.
 function makeOrbitWafer(hash){
- const tile=document.createElement('canvas');tile.width=tile.height=1200;
- const c=tile.getContext('2d'),radius=594;
- const stops=[
-  [0,[6,10,17]],[.09,[14,26,42]],[.145,[64,84,110]],[.18,[197,216,239]],
-  [.215,[255,224,178]],[.27,[246,151,67]],[.34,[226,77,28]],[.415,[156,25,16]],
-  [.46,[53,24,32]],[.53,[10,17,26]],[.60,[46,77,116]],[.655,[167,194,224]],
-  [.683,[210,223,235]],[.72,[58,95,151]],[.79,[31,52,83]],[.89,[12,23,42]],[1,[7,13,24]]
- ];
- c.save();c.translate(600,600);c.beginPath();c.arc(0,0,radius,0,Math.PI*2);c.clip();
- c.fillStyle='#090d14';c.fillRect(-600,-600,1200,1200);
- for(let i=1,j=1;i<=360;i++){
-  const t=i/360;
-  while(t>stops[j][0])j++;
-  const [lo,a]=stops[j-1],[hi,b]=stops[j],f=(t-lo)/(hi-lo);
-  const gain=.64+.50*hash(i,11)+.12*Math.cos(i*.49);
-  const rgb=a.map((v,k)=>Math.round(Math.min(255,(v+(b[k]-v)*f)*gain)));
-  const r=t*radius;
-  c.lineWidth=(.80+.58*hash(i,13))*radius/360;
-  c.strokeStyle='rgb('+rgb.join(',')+')';
-  c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke();
-  const angle=hash(i,17)*Math.PI*2;
-  c.lineWidth=.90;c.strokeStyle=t>.52?'rgba(151,194,253,.46)':'rgba(255,222,190,.43)';
-  c.beginPath();c.arc(0,0,r,angle,angle+.15+.9*hash(i,19));c.stroke();
+ const tile=document.createElement('canvas');
+ tile.width=tile.height=1200;
+ const c=tile.getContext('2d'),radius=594,tau=Math.PI*2;
+ function glow(r,stops){
+  const gradient=c.createRadialGradient(0,0,0,0,0,r);
+  for(const [p,color] of stops)gradient.addColorStop(p,color);
+  c.fillStyle=gradient;c.fillRect(-r,-r,2*r,2*r);
  }
- for(let i=0;i<9000;i++){
-  const r=radius*Math.sqrt(hash(i,23)),angle=hash(i,29)*Math.PI*2;
-  c.fillStyle=r>radius*.50?'#b2d3ff5c':'#ffe5c561';
-  c.fillRect(Math.cos(angle)*r,Math.sin(angle)*r,.9,.9);
+ function cloud(rgb){
+  const sprite=document.createElement('canvas');sprite.width=sprite.height=64;
+  const g=sprite.getContext('2d'), fade=g.createRadialGradient(32,32,0,32,32,32);
+  for(const [p,a] of [[0,.95],[.20,.76],[.52,.30],[1,0]])fade.addColorStop(p,'rgba('+rgb+','+a+')');
+  g.fillStyle=fade;g.fillRect(0,0,64,64);
+  return sprite;
  }
+ const gas=[cloud('119,156,246'),cloud('210,196,233'),cloud('224,160,98'),cloud('201,111,161')];
+ const dust=cloud('12,11,22');
+ function spiral(t,arm){
+  return .25+arm*Math.PI + 3.55*Math.log(1+6.4*t)+.10*Math.sin(9*t+arm);
+ }
+ function spread(i,salt){
+  return hash(i,salt)+hash(i,salt+1)+hash(i,salt+2)-1.5;
+ }
+ function deposit(sprite,r,angle,width,alpha){
+  const x=Math.cos(angle)*r*radius,y=Math.sin(angle)*r*radius;
+  c.globalAlpha=alpha;c.drawImage(sprite,x-width,y-width,2*width,2*width);
+ }
+ c.save();c.translate(600,600);c.beginPath();c.arc(0,0,radius,0,tau);c.clip();
+ c.fillStyle='#080d19';c.fillRect(-600,-600,1200,1200);
+ glow(radius,[[0,'#907069'],[.13,'#625062'],[.35,'#313249'],[.69,'#182238'],[1,'#090e19']]);
+ c.globalCompositeOperation='screen';
+ // Broad interstellar haze and broken spurs soften the spaces between arms.
+ for(let i=0;i<2400;i++){
+  const t=hash(i,125),arm=i%2,r=.04+.90*t;
+  const spur=.36+.27*Math.sin(10*t+arm);
+  const angle=spiral(t,arm)+spur+spread(i,131)*.49;
+  deposit(gas[t<.32?2:0],r,angle,19+hash(i,136)*27,.036*(1-.5*t));
+ }
+ for(let i=0;i<5400;i++){
+  const arm=i%2,t=Math.pow(hash(i,31),.87),r=.035+.95*t;
+  const width=10+hash(i,38)*21+(1-t)*12;
+  const angle=spiral(t,arm)+spread(i,72)*(.23+.35*t);
+  const palette=t<.26?2:hash(i,44)<.13?3:hash(i,46)<.24?1:0;
+  const clump=.62+.38*Math.cos(24*t+arm*3+.7*Math.sin(15*t));
+  deposit(gas[palette],r,angle,width,(.050+.16*hash(i,51))*clump*(1-.62*t));
+ }
+ c.globalCompositeOperation='source-over';
+ for(let i=0;i<1850;i++){
+  const t=.04+.93*hash(i,81),arm=i%2;
+  const angle=spiral(t,arm)-.17+.06*Math.sin(t*19+arm)+spread(i,84)*.105;
+  deposit(dust,t,angle,4+13*hash(i,90),.08+.13*hash(i,91));
+ }
+ c.globalAlpha=1;c.globalCompositeOperation='screen';
+ glow(radius*.34,[[0,'#fff4d9'],[.08,'#ffe5b4'],[.25,'#d39d6b'],[.56,'#7b484640'],[1,'#33233700']]);
+ const starColors=['#b1ceff','#dae6ff','#e5cce0','#ffdaac'];
+ for(let i=0;i<30000;i++){
+  const field=i%4===0,t=Math.sqrt(hash(i,101));
+  const angle=field?hash(i,103)*tau:spiral(t,i%2)+spread(i,104)*.38;
+  const x=radius*t*Math.cos(angle),y=radius*t*Math.sin(angle);
+  const flux=hash(i,110),size=.55+1.1*flux**5;
+  c.globalAlpha=(field?.18:.35)+flux*.52;
+  c.fillStyle=starColors[Math.floor(hash(i,113)*4)];
+  c.fillRect(x,y,size,size);
+  if(flux>.9985){
+   c.globalAlpha=.53;c.drawImage(gas[t<.35?2:0],x-5,y-5,10,10);
+   c.globalAlpha=.94;c.fillRect(x,y,1.9,1.9);
+  }
+ }
+ c.globalCompositeOperation='source-over';c.globalAlpha=1;
+ c.lineWidth=1.8;c.strokeStyle='#7588a5';c.beginPath();c.arc(0,0,radius-1,0,tau);c.stroke();
  c.restore();return tile;
 }
