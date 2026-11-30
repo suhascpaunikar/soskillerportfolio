@@ -7,4 +7,5 @@ export const VERSIONS = [
   { href: "/v5", label: "V5", name: "Impact first", line: "Senior product designer, led by the numbers. Bold and gridded." },
   { href: "/v6", label: "V6", name: "AI-first", line: "Senior product designer, led by the AI workflow. Dark and mono." },
   { href: "/v7", label: "V7", name: "Senior, plainly", line: "Senior product designer, led by ownership. Calm serif on cream." },
+  { href: "/v8", label: "V8", name: "Grey and paper", line: "The first main site: grey fidle visuals, a timeline, Lenskart work and the Silicon Garden footer." },
 ] as const;

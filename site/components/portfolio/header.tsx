@@ -1,10 +1,11 @@
 import Link from "next/link";
 
-import { Btn, Mark } from "@/components/home/ui";
+import { Mark } from "@/components/home/ui";
 import { EMAIL } from "@/lib/career";
 import { cn } from "@/lib/utils";
 
-import { FOCUS, MONO, WRAP } from "./ui";
+import { Button } from "./button";
+import { FOCUS, WRAP } from "./ui";
 
 const NAV = [
   { href: "#work", label: "Work" },
@@ -16,24 +17,24 @@ const NAV = [
 export function Header() {
   return (
     <header className={cn(WRAP, "flex h-[72px] items-center justify-between gap-4")}>
-      <Link href="/" className={cn("flex items-center gap-2 rounded text-ink no-underline", FOCUS)}>
-        <Mark className="size-6 text-flame" />
-        <span className="whitespace-nowrap text-xl font-medium leading-none tracking-[-0.02em]">Suhas Paunikar</span>
+      <Link href="/" className={cn("flex items-center gap-2.5 rounded text-capital-black no-underline", FOCUS)}>
+        <Mark className="size-6 text-capital-purple" />
+        <span className="whitespace-nowrap text-lg font-medium leading-none tracking-[-0.01em]">Suhas Paunikar</span>
       </Link>
-      <nav aria-label="Primary" className="flex items-center gap-7 max-md:hidden">
+      <nav aria-label="Primary" className="flex items-center gap-8 max-md:hidden">
         {NAV.map((n) => (
-          <Link key={n.href} href={n.href} className={cn(MONO, "rounded py-2 text-ink/60 no-underline hover:text-ink", FOCUS)}>
+          <Link key={n.href} href={n.href} className={cn("rounded py-2 text-[15px] leading-none text-grey-600 no-underline transition-colors hover:text-capital-black", FOCUS)}>
             {n.label}
           </Link>
         ))}
       </nav>
       <div className="flex items-center gap-2">
-        <Btn href="/resume" tone="ghost-ink" className="max-sm:hidden">
+        <Button href="/resume" tone="soft" className="max-sm:hidden">
           Résumé
-        </Btn>
-        <Btn href={`mailto:${EMAIL}`} tone="ink" arrow>
+        </Button>
+        <Button href={`mailto:${EMAIL}`} tone="purple" arrow>
           Email me
-        </Btn>
+        </Button>
       </div>
     </header>
   );
