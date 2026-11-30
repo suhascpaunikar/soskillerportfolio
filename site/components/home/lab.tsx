@@ -20,7 +20,7 @@ export function Lab() {
             <Btn href="/lab" tone="white" arrow>
               Open the lab
             </Btn>
-            <Btn href="/" tone="ghost">
+            <Btn href="/v1" tone="ghost">
               Play the reel
             </Btn>
           </div>

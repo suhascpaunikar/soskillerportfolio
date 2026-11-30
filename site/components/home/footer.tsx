@@ -9,7 +9,7 @@ const LINKS = [
   { href: "/v2#work", label: "Work" },
   { href: "/v2#backstory", label: "Backstory" },
   { href: "/lab", label: "Lab" },
-  { href: "/", label: "V1 · the reel" },
+  { href: "/v1", label: "V1 · the reel" },
   { href: "/versions", label: "All versions" },
   { href: "/about", label: "About" },
   { href: "/now", label: "Now" },

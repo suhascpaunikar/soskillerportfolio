@@ -1,5 +1,5 @@
-import { EditSuite } from "@/components/edit-suite/edit-suite";
+import { Portfolio } from "@/components/portfolio/portfolio";
 
-export default function Home() {
-  return <EditSuite />;
+export default function Page() {
+  return <Portfolio />;
 }

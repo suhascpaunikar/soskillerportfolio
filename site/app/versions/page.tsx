@@ -12,7 +12,13 @@ export default function Page() {
     <main className="mx-auto min-h-dvh max-w-3xl px-5 py-14 sm:py-20">
       <p className="m-0 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">Home page</p>
       <h1 className="m-0 mt-4 font-serif text-5xl leading-none text-white sm:text-6xl">Seven versions</h1>
-      <p className="m-0 mt-5 max-w-[52ch] text-lg leading-relaxed text-soft">The same designer and the same work, presented seven ways. V5 to V7 use the newest positioning.</p>
+      <p className="m-0 mt-5 max-w-[52ch] text-lg leading-relaxed text-soft">
+        Earlier takes on the home page, kept for comparison. The current site is at{" "}
+        <Link href="/" className="text-white underline underline-offset-4">
+          the home page
+        </Link>
+        .
+      </p>
       <ol className="m-0 mt-10 list-none border-b border-line p-0">
         {VERSIONS.map((v) => (
           <li key={v.href} className="border-t border-line">
