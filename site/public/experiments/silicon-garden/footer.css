@@ -1,0 +1,27 @@
+/* The garden as it appears in the portfolio footer: the same scene and controls,
+   without its own header, footer or tuning panel. Loaded only by footer.html. */
+.in-footer header,
+.in-footer .page > footer,
+.in-footer #toolcraft-panel,
+.in-footer #toolcraft-toggle {
+  display: none !important;
+}
+.in-footer .page {
+  padding-top: 8px;
+}
+.in-footer .cultivation {
+  border-bottom: 0;
+}
+/* Vertical swipes scroll the portfolio; horizontal drags still orbit the tree. */
+.in-footer .scene,
+.in-footer canvas {
+  touch-action: pan-y;
+}
+/* Line the garden up with the portfolio's columns (1360px wide, 48px gutters). */
+@media (min-width: 1101px) {
+  .in-footer .page {
+    max-width: 1360px;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}

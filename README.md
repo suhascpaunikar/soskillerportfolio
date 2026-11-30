@@ -8,6 +8,12 @@ Research, references and structure for redoing [suhaspaunikar.framer.website](ht
 
 - **Direction (2 Nov 2026): Director's Cut.**
 - **Platform (2 Nov 2026): code, in this repo.** The site lives in [`site/`](site/): Next.js 16, TypeScript, Tailwind CSS v4 and the shadcn/ui structure. To run it: `cd site && npm install && npm run dev`.
+- **Main site (30 Nov 2026), at `/`:** a new, light site in the V3 style. Code in [`site/components/portfolio/`](site/components/portfolio/), content in [`site/lib/portfolio.ts`](site/lib/portfolio.ts).
+  - **Hero:** Suhas as a product designer with 4 years of experience, most recently at Lenskart, and an AI builder. On the right, a grey visual made in [fidle.app](https://fidle.app), live as a fidle embed, with three variations to switch between: Metal, Contour and Halftone (`/?visual=contour` opens one directly). The places he has worked run along the bottom of the first screen.
+  - **Sections:** work at Lenskart (two case studies, two more products) and concepts (fidle.app, Silicon Garden and four design concepts); a short About; Contact.
+  - **Footer:** Silicon Garden, from pull request #8, loaded from `site/public/experiments/silicon-garden/footer.html`: the same scene without its own header, footer and tuning panel, and a plain scroll moves the page instead of zooming the tree.
+  - The fidle embeds are links that carry the whole effect stack (`lib/portfolio.ts`), so a visual can be opened and edited in fidle from that link.
+- **Earlier versions:** the edit suite moved to `/v1`; V2 to V7 are unchanged. `/versions` lists all seven.
 - **Seven versions of the home page sit side by side.** The main navigation has a tab for each (one "Versions" tab on phones).
   - **`/` (V1):** the edit suite described below.
   - **`/v2`:** a long scrolling page that follows the design system of [agentmail.to](https://www.agentmail.to/) closely: warm near-black, paper panels, one orange and one blue, Figtree (standing in for Aeonik) with JetBrains Mono labels. Type runs 56 / 40 / 32 / 24 / 20 / 16 / 14px at regular weight with -1% tracking. Code in [`site/components/home/`](site/components/home/).
@@ -65,8 +71,9 @@ References with "what to steal" → [`04-references.md`](research/04-references.
 ```
 README.md                          ← you are here
 site/                              the portfolio in code (Next.js 16 · TypeScript · Tailwind · shadcn)
-  app/                             routes: / (the edit suite), /v2 to /v7 (the other home pages), /versions (the list of them), /playground, placeholders for the other pages
-  components/edit-suite/           the home page (V1): monitor, timelines, export dialog
+  app/                             routes: / (the main site), /v1 (the edit suite), /v2 to /v7 (the other home pages), /versions (the list of them), /lab/silicon-garden, /playground, placeholders for the other pages
+  components/portfolio/            the main site at /
+  components/edit-suite/           home page V1 (/v1): monitor, timelines, export dialog
   components/home/                 home page V2: one file per section, shared type scale in ui.tsx
   components/home-v3/              home page V3
   components/home-v4/              home page V4

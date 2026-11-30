@@ -14,7 +14,7 @@ export function SiteHeader({ title, section = "/" }: { title: string; section?: 
   return (
     <header className="sticky top-0 z-40 border-b border-[#1e1e22] bg-app/85 backdrop-blur-md">
       <div className="mx-auto flex h-[60px] max-w-[1280px] items-center justify-between gap-3 px-3.5 sm:px-6 lg:px-10">
-        <Link href="/" aria-label="Back to the edit" className={buttonVariants({ size: "icon", className: "lg:hidden" })}>
+        <Link href="/" aria-label="Back to home" className={buttonVariants({ size: "icon", className: "lg:hidden" })}>
           <ArrowLeft className="size-4" aria-hidden="true" />
         </Link>
         <p className="m-0 min-w-0 flex-1 truncate text-center font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-soft lg:hidden">{title}</p>

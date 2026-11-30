@@ -1,6 +1,6 @@
 /** Every version of the home page, in the order they were made. */
 export const VERSIONS = [
-  { href: "/", label: "V1", name: "The edit suite", line: "A video editor’s timeline you scrub through." },
+  { href: "/v1", label: "V1", name: "The edit suite", line: "A video editor’s timeline you scrub through." },
   { href: "/v2", label: "V2", name: "Product page, dark", line: "Follows the agentmail.to design system closely." },
   { href: "/v3", label: "V3", name: "Paper and film", line: "Senior product designer, introduced in a plain paragraph. Large type on paper." },
   { href: "/v4", label: "V4", name: "First person", line: "A conversational bio, a floating nav and filterable work cards." },
