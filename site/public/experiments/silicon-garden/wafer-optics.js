@@ -13,7 +13,7 @@
     varying vec2 uv;
     uniform sampler2D etched;
     uniform vec2 tilt;
-    uniform float phase, foil, depth, grain, bloom, silver, prism;
+    uniform float phase, foil, depth, grain, bloom, silver, prism, ember;
     float holoHash(vec2 p) {
       vec3 p3 = fract(vec3(p.xyx) * .1031);
       p3 += dot(p3, p3.yzx + 33.33);
@@ -94,7 +94,16 @@
       float distanceFromFocus = abs(dot(p, vec2(tilt.y, .55)) - .05);
       float blur = depth * smoothstep(.035,.43,distanceFromFocus) * .016;
       vec3 color;
-      if (prism > .5) {
+      if (ember > .5) {
+        vec2 st=vec2(uv.x,1.-uv.y);
+        vec2 normal=normalize(p+vec2(.0001));
+        float lit=.5+.5*dot(normal,normalize(vec2(tilt.y+.16,.68)));
+        float sheen=pow(lit,3.)*(.22+.43*foil)*(1.1-.30*tilt.x);
+        vec2 stepUv=normal*(.0006+.0018*depth);
+        vec3 base=texture2D(etched,st).rgb;
+        vec3 halo=.5*(texture2D(etched,st-stepUv).rgb+texture2D(etched,st+stepUv).rgb);
+        color=base*(.85+sheen)+.58*bloom*max(halo-.25,0.);
+      } else if (prism > .5) {
         vec3 centre = prismSurface(uv);
         vec2 footprint = vec2(.19,.45)*blur;
         vec3 soft = .5*(prismSurface(uv+footprint)+prismSurface(uv-footprint));
@@ -113,10 +122,11 @@
       color += (holoHash(gl_FragCoord.xy + vec2(phase * 17., phase * 31.)) - .5) * grain;
       float edge = smoothstep(.482,.493,rim);
       color = mix(color, mix(vec3(.19,.24,.26) + color * .3,vec3(.55)+color*.32,silver), edge);
+      if(ember>.5)color*=1.-.78*smoothstep(.47,.496,rim);
       gl_FragColor = vec4(color,mask);
     }`;
 
-  globalThis.createWaferOptics = function (texture) {
+  globalThis.createWaferOptics = function (texture,orbitSurface) {
     const target = document.createElement('canvas');
     target.width = target.height = 640;
     const gl = target.getContext('webgl', { alpha: true, preserveDrawingBuffer: true, premultipliedAlpha: false });
@@ -143,13 +153,18 @@
     const position = gl.getAttribLocation(program, 'position');
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    function upload(source){
+    const tile=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tile);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texture);
-    const locations = Object.fromEntries(['tilt','phase','foil','depth','grain','bloom','silver','prism'].map(
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    return tile;
+    }
+    const etchedTile=upload(texture);
+    let orbitTile;
+    const locations = Object.fromEntries(['tilt','phase','foil','depth','grain','bloom','silver','prism','ember'].map(
       name => [name, gl.getUniformLocation(program, name)]));
     let previous = '';
     return function draw(facing, direction, settings) {
@@ -157,6 +172,8 @@
       const key = [facing, direction, ...Object.values(settings)].join(',');
       if (key !== previous) {
         previous = key;
+        if(settings.ember && !orbitTile)orbitTile=upload(orbitSurface());
+        gl.bindTexture(gl.TEXTURE_2D,settings.ember?orbitTile:etchedTile);
         gl.uniform2f(locations.tilt, facing, direction);
         for (const [name, value] of Object.entries(settings)) gl.uniform1f(locations[name], value);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

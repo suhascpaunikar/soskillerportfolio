@@ -53,7 +53,7 @@
   gl_PointSize=max(1.0,pointSize*pixelRatio*(.85+seed*.3));tint=color*brightness;
  }`;
  const fragment=`precision mediump float;varying vec3 tint;varying mediump float age;uniform float alpha;void main(){if(age<0.)discard;gl_FragColor=vec4(tint,alpha);}`;
- function create(canvas,leaves,wood,hash,silver,prism){
+ function create(canvas,leaves,wood,hash,silver,prism,emberTree){
   const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
   if(!gl)return null;
   let ready=false,program,buffers,attrs,uniforms,lastYoung;
@@ -104,7 +104,10 @@
     render(group,'hairs',gl.LINES,opacity*Math.min(1,(o.style.filamentOpacity ?? .35)*(canopy?2:1)));
    }
    gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-   if(o.growth>.48)drawGroup(buffers[o.variation],1);
+   if(o.growth>.48){
+    if(o.variation==='ember' && !buffers.ember){buffers.ember={};upload(buffers.ember,emberTree(),gl.STATIC_DRAW);}
+    drawGroup(buffers[o.variation],1);
+   }
    if(o.young){
     if(o.young!==lastYoung){upload(buffers.young,o.young.data,gl.DYNAMIC_DRAW);lastYoung=o.young;}
     drawGroup(buffers.young,o.young.opacity);

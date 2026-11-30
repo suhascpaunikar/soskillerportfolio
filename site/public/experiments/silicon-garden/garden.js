@@ -3,7 +3,7 @@ const canvas = $('#garden'), ctx = canvas.getContext('2d'), scene = $('#scene');
 const reduceQuery = matchMedia('(prefers-reduced-motion: reduce)');
 let reduced = reduceQuery.matches;
 let pointRenderer=null;
-const variantNames={silver:"Silver canopy",filament:"Blue filament",prism:"Prism canopy"};
+const variantNames={silver:"Silver canopy",filament:"Blue filament",prism:"Prism canopy",ember:"Ember orbit"};
 const requestedVariation=globalThis.location && new URLSearchParams(location.search).get('variation');
 let variation=Object.hasOwn(variantNames,requestedVariation)?requestedVariation:'silver';
 const specimenName=()=>variantNames[variation];
@@ -45,7 +45,9 @@ function makeWafer(){
 }
 makeWafer();
 const fallbackPrism=prismWaferFallback();
-const waferOptics=globalThis.createWaferOptics?.(texture);
+let orbitTile;
+const orbitSurface=()=>orbitTile ??= makeOrbitWafer(hash);
+const waferOptics=globalThis.createWaferOptics?.(texture,orbitSurface);
 const leaves = [], wood = [];
 // Every strand runs continuously from the exposed root flare into a crown fork.
 const limbs = [
@@ -111,9 +113,11 @@ for (const [branch, limb] of limbs.entries()) {
 }
 const silverGeometry = buildSilverCanopy(hash);
 const prismGeometry=prismCanopy(silverGeometry);
+let emberGeometry;
+const emberTree=()=>emberGeometry ??= buildEmberTree(hash);
 if(globalThis.SiliconPointTree){
  const pointCanvas=document.createElement('canvas');pointCanvas.className='point-tree';pointCanvas.setAttribute('aria-hidden','true');scene.append(pointCanvas);
- pointRenderer=globalThis.SiliconPointTree.create(pointCanvas,leaves,wood,hash,silverGeometry,prismGeometry);
+ pointRenderer=globalThis.SiliconPointTree.create(pointCanvas,leaves,wood,hash,silverGeometry,prismGeometry,emberTree);
 }
 function discPoint(x,z,offset=0){const angle=stand*Math.PI*.5;return project(x,-z*Math.sin(angle)+170*stand+offset,z*Math.cos(angle));}
 function drawWafer(now){
@@ -132,12 +136,13 @@ function drawWafer(now){
   bloom: camera.bloom ?? .32,
   silver: Number(variation === "silver"),
   prism: Number(variation === "prism"),
- }) ?? (variation==='prism'?fallbackPrism(facing,direction,foil):texture);
+  ember: Number(variation === "ember"),
+ }) ?? (variation==='ember'?orbitSurface():variation==='prism'?fallbackPrism(facing,direction,foil):texture);
  if (variation === 'silver' && opticalTexture === texture) ctx.filter='grayscale(1) brightness(.42)';
  ctx.drawImage(opticalTexture,0,0,1200,1200);
  ctx.filter='none';
- if(growth>.1){const shade=ctx.createRadialGradient(600,570,10,600,570,340*growth);shade.addColorStop(0,variation==='silver'?'#08080844':'#061005a0');shade.addColorStop(1,'#06100500');ctx.fillStyle=shade;ctx.fillRect(0,0,1200,1200);}
- if(variation!=='filament' && growth>.05 && stand<.01){
+ if(growth>.1 && variation!=='ember'){const shade=ctx.createRadialGradient(600,570,10,600,570,340*growth);shade.addColorStop(0,variation==='silver'?'#08080844':'#061005a0');shade.addColorStop(1,'#06100500');ctx.fillStyle=shade;ctx.fillRect(0,0,1200,1200);}
+ if((variation==='silver'||variation==='prism') && growth>.05 && stand<.01){
   const reflection=ctx.createRadialGradient(600,600,0,600,600,110*growth);
   reflection.addColorStop(0,'#ffffffb0');reflection.addColorStop(.07,'#ffffff60');reflection.addColorStop(.40,'#ffffff14');reflection.addColorStop(1,'#ffffff00');
   ctx.fillStyle=reflection;ctx.fillRect(0,0,1200,1200);
@@ -186,7 +191,7 @@ function youngGeometry(progress,variety){
  if(youngCache?.progress===progress && youngCache.variety===variety)return youngCache;
  const plant=youngPlant(progress,variety), points=[],hairs=[],links=[];
  function put(list,p,shade,seed){
-  const color=variety==='prism'?prismColor(...p,seed):variety==='silver'?[1,1,1]:[.42+.54*seed,.81+.18*seed,1];
+  const color=variety==='ember'?emberLeafColor(seed,p[1]):variety==='prism'?prismColor(...p,seed):variety==='silver'?[1,1,1]:[.42+.54*seed,.81+.18*seed,1];
   list.push(...p,...color.map(v=>v*shade),seed,0);
  }
  function line(list,a,b,shade,seed){
@@ -278,7 +283,7 @@ function drawParticleFallback(geometry,opacity){
 }
 function drawRootReflection(){
  // Clip the inverted lower trunk to the projected disc, including low camera angles.
- if (variation === 'filament' || growth < .05 || stage < 2 || elevation <= 0) return;
+ if (variation === 'filament' || variation === 'ember' || growth < .05 || stage < 2 || elevation <= 0) return;
  ctx.save();ctx.beginPath();
  for(let i=0;i<=72;i++){
   const theta=i*Math.PI/36, p=discPoint(280*Math.cos(theta),280*Math.sin(theta));
@@ -302,7 +307,7 @@ function drawTree(now){
  if(rendered)return;
  if(young)drawParticleFallback(young.data,young.opacity);
  if(growth<=.48)return;
- if (variation !== 'filament') {drawParticleFallback(variation==='prism'?prismGeometry:silverGeometry,1);return;}
+ if (variation !== 'filament') {drawParticleFallback(variation==='ember'?emberTree():variation==='prism'?prismGeometry:silverGeometry,1);return;}
  const u = viewScale();
  const tree = tuning.tree;
  ctx.save();

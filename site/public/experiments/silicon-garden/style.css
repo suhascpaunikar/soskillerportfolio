@@ -37,3 +37,5 @@
 .scene[data-variation=silver] .point-tree{filter:drop-shadow(0 0 2px #ffffff99) drop-shadow(0 0 6px #ffffff36)}
 
 .scene[data-variation=prism] .point-tree{filter:drop-shadow(0 0 2px #647cffb3) drop-shadow(0 0 8px #2b9cfd64)}
+
+.scene[data-variation=ember] .point-tree{filter:drop-shadow(0 0 2px #89b3ea55)}
