@@ -47,20 +47,7 @@ function CaseCard({ study, copy, art, tint }: { study: typeof pickup; copy: (typ
             {copy.title}
           </Link>
         </h4>
-        <dl className="m-0 grid w-full gap-2.5 text-[15px] leading-[1.45]">
-          {(
-            [
-              ["Role", copy.role],
-              ["Challenge", copy.challenge],
-              ["Impact", copy.impact],
-            ] as const
-          ).map(([k, v]) => (
-            <div key={k} className="grid grid-cols-[88px_1fr] gap-3">
-              <dt className="text-grey-500">{k}</dt>
-              <dd className="m-0 text-grey-700">{v}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className="m-0 text-[15px] leading-[1.45] text-grey-600">{copy.role}</p>
         <ul className="m-0 flex list-none flex-wrap gap-x-8 gap-y-3 p-0 pt-1">
           {study.stats.map((s) => (
             <li key={s.value}>
