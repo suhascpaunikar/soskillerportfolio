@@ -3,10 +3,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { measurements, pickup } from "@/lib/case-studies";
-import { CONCEPTS, MORE_AT_LENSKART, type Concept } from "@/lib/portfolio";
+import type { Concept } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
 import { CartArt, MarkerArt } from "./art";
+import { CASES, CONCEPTS, MORE_AT_LENSKART, WORK } from "./copy";
 import { DISPLAY, FOCUS, LABEL, WRAP } from "./ui";
 
 export function SectionHead({ index, label, title, id, tone = "light" }: { index: string; label: string; title: string; id?: string; tone?: "light" | "warm" }) {
@@ -32,18 +33,34 @@ function Sub({ children, note }: { children: ReactNode; note?: string }) {
   );
 }
 
-function CaseCard({ study, art, tint }: { study: typeof pickup; art: ReactNode; tint: string }) {
+function CaseCard({ study, copy, art, tint }: { study: typeof pickup; copy: (typeof CASES)["pickup"]; art: ReactNode; tint: string }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-3xl bg-grey-100">
       <div className={cn("relative flex min-h-[300px] items-center justify-center p-6 lg:min-h-[360px]", tint)}>{art}</div>
       <div className="flex flex-1 flex-col items-start gap-5 p-6 lg:p-8">
-        <p className={cn("m-0", LABEL)}>Case study · {study.facts[0].value.split(":")[0]}</p>
+        <p className={cn("m-0 flex w-full flex-wrap justify-between gap-2", LABEL)}>
+          <span>{copy.meta}</span>
+          <span className="whitespace-pre">{copy.tags}</span>
+        </p>
         <h4 className={cn("m-0 text-[28px] text-capital-black lg:text-[34px]", DISPLAY, "leading-[1.08]")}>
           <Link href={`/work/${study.slug}`} className="rounded text-inherit no-underline outline-offset-4 after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-2 focus-visible:outline-capital-purple">
-            {study.title}
+            {copy.title}
           </Link>
         </h4>
-        <p className="m-0 max-w-[48ch] text-base leading-[1.5] text-grey-600">{study.lede}</p>
+        <dl className="m-0 grid w-full gap-2.5 text-[15px] leading-[1.45]">
+          {(
+            [
+              ["Role", copy.role],
+              ["Challenge", copy.challenge],
+              ["Impact", copy.impact],
+            ] as const
+          ).map(([k, v]) => (
+            <div key={k} className="grid grid-cols-[88px_1fr] gap-3">
+              <dt className="text-grey-500">{k}</dt>
+              <dd className="m-0 text-grey-700">{v}</dd>
+            </div>
+          ))}
+        </dl>
         <ul className="m-0 flex list-none flex-wrap gap-x-8 gap-y-3 p-0 pt-1">
           {study.stats.map((s) => (
             <li key={s.value}>
@@ -93,12 +110,12 @@ function ConceptCard({ c }: { c: Concept }) {
 export function Work() {
   return (
     <section id="work" aria-labelledby="work-title" className={cn(WRAP, "scroll-mt-4 py-24 lg:py-32")}>
-      <SectionHead index="01" label="Work" id="work-title" title="Products I shipped at Lenskart, and the concepts I made along the way." />
+      <SectionHead index="01" label="Work" id="work-title" title={WORK.title} />
 
-      <Sub note="Product designer · Feb 2024 – Mar 2026">At Lenskart</Sub>
+      <Sub note={WORK.lenskartNote}>At Lenskart</Sub>
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
-        <CaseCard study={pickup} art={<CartArt />} tint="bg-capital-purple" />
-        <CaseCard study={measurements} art={<MarkerArt />} tint="bg-capital-black" />
+        <CaseCard study={pickup} copy={CASES.pickup} art={<CartArt />} tint="bg-capital-purple" />
+        <CaseCard study={measurements} copy={CASES.measurements} art={<MarkerArt />} tint="bg-capital-black" />
       </div>
       <ul className="m-0 mt-4 grid list-none gap-4 p-0 sm:grid-cols-2">
         {MORE_AT_LENSKART.map((m) => (
@@ -113,7 +130,7 @@ export function Work() {
         ))}
       </ul>
 
-      <Sub note="Concepts and things I built with AI">Concepts</Sub>
+      <Sub note={WORK.conceptsNote}>Concepts</Sub>
       <div id="concepts" className="mt-8 grid scroll-mt-8 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CONCEPTS.map((c) => (
           <ConceptCard key={c.id} c={c} />
