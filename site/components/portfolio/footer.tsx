@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
+import { GARDEN } from "./copy";
 import { LABEL, WRAP } from "./ui";
 
 /** Static files are not prefixed by Next, so the garden's address needs the Pages base path. */
@@ -16,8 +17,8 @@ export function Footer() {
     <footer id="garden" className="scroll-mt-4 bg-capital-black text-white">
       <div className={cn(WRAP, "flex flex-col justify-between gap-5 pt-14 sm:flex-row sm:items-end lg:pt-20")}>
         <div>
-          <p className={cn("m-0 text-sm", LABEL, "text-brand-300")}>Silicon Garden · built with AI</p>
-          <p className="m-0 mt-4 max-w-[46ch] text-lg leading-[1.5] text-white/70">One last thing I made. Water the wafer four times to grow a tree, then drag to turn it.</p>
+          <p className={cn("m-0 text-sm", LABEL, "text-brand-300")}>{GARDEN.label}</p>
+          <p className="m-0 mt-4 max-w-[46ch] text-lg leading-[1.5] text-white/70">{GARDEN.line}</p>
         </div>
         <Link href="/lab/silicon-garden" className={cn(LINK, "shrink-0 text-[15px] font-medium text-white/65")}>
           Open full screen <ArrowUpRight className="size-4" aria-hidden="true" />

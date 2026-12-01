@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
 
 import { TOTAL } from "@/lib/career";
-import { FACTS, PLACES } from "@/lib/portfolio";
+import { PLACES } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
 import { Button } from "./button";
+import { FACTS, HERO } from "./copy";
 import { HeroVisual } from "./hero-visual";
 import { DISPLAY, LABEL, WRAP } from "./ui";
 
@@ -46,13 +47,13 @@ export function Hero() {
         <div>
           <p className={cn("m-0 flex items-center gap-2.5", LABEL, "text-sm text-grey-600")}>
             <i aria-hidden="true" className="block size-2 rounded-full bg-brand-600" />
-            Product designer · AI builder
+            {HERO.label}
           </p>
-          <h1 className={cn("m-0 mt-5 max-w-[21ch] text-[clamp(32px,min(3.4vw,5.6svh),50px)] text-capital-black", DISPLAY, "leading-[1.06]")}>
-            Hi, I’m Suhas. <span className="text-grey-500">A product designer with 4 years of experience, most recently at Lenskart.</span>
+          <h1 className={cn("m-0 mt-5 max-w-[22ch] text-[clamp(32px,min(3.4vw,5.6svh),50px)] text-capital-black", DISPLAY, "leading-[1.06]")}>
+            {HERO.title} <span className="text-grey-500">{HERO.prev}</span>
           </h1>
           <p className="m-0 mt-5 max-w-[46ch] text-lg leading-[1.5] text-grey-600 [@media(max-height:800px)]:mt-4">
-            I’m also an AI builder. I design with AI at every step, and I ship tools of my own, like fidle.app, the shader editor that made the visual on this page.
+            {HERO.line}
           </p>
           <dl className="m-0 mt-6 grid max-w-[540px] grid-cols-2 gap-x-6 gap-y-4 border-t border-grey-200 pt-5 [@media(max-height:800px)]:mt-5 [@media(max-height:800px)]:pt-4">
             {FACTS.map((f) => (

@@ -5,6 +5,7 @@ import { EMAIL } from "@/lib/career";
 import { cn } from "@/lib/utils";
 
 import { Button, button } from "./button";
+import { CONTACT } from "./copy";
 import { DISPLAY, LABEL, WRAP } from "./ui";
 
 /** Contact, the page's big brand moment: white on Capital Purple. */
@@ -17,9 +18,9 @@ export function Contact() {
           Contact
         </p>
         <h2 id="contact-title" className={cn("m-0 mt-8 max-w-[14ch] text-[clamp(44px,8vw,112px)]", DISPLAY)}>
-          Let’s make something simple.
+          {CONTACT.title}
         </h2>
-        <p className="m-0 mt-6 max-w-[40ch] text-lg leading-[1.5] text-white/80">Open to full-time product design roles. Send me the role, the team and the problem, and I’ll reply with a time to talk.</p>
+        <p className="m-0 mt-6 max-w-[40ch] text-lg leading-[1.5] text-white/80">{CONTACT.line}</p>
         <div className="mt-10 flex flex-col justify-between gap-8 lg:mt-14 lg:flex-row lg:items-end">
           <a
             href={`mailto:${EMAIL}`}
