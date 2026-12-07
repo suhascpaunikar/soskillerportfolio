@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <main className="mx-auto min-h-dvh max-w-3xl px-5 py-14 sm:py-20">
       <p className="m-0 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">Home page</p>
-      <h1 className="m-0 mt-4 font-serif text-5xl leading-none text-white sm:text-6xl">Nine versions</h1>
+      <h1 className="m-0 mt-4 font-serif text-5xl leading-none text-white sm:text-6xl">Eleven versions</h1>
       <p className="m-0 mt-5 max-w-[52ch] text-lg leading-relaxed text-soft">
         Earlier takes on the home page, kept for comparison. The current site is at{" "}
         <Link href="/" className="text-white underline underline-offset-4">

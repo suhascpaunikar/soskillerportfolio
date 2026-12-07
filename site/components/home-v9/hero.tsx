@@ -1,10 +1,7 @@
 import { cn } from "@/lib/utils";
 
 import { HERO } from "./data";
-import { Divider, WRAP } from "./ui";
-
-/** Suhas's mark, a clapper slate in three strokes (as in components/home/ui), on a 32-unit grid. */
-const MARK = ["M3 9.2 26.6 3l1.3 4.8L4.3 14z", "M4 15h24v3.4H4z", "M4 20.2h24V26a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"];
+import { Divider, MARK, WRAP } from "./ui";
 
 /**
  * The signature, after taste/agentmail: one orange paper object under the headline, on a wireframe
