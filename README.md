@@ -13,7 +13,8 @@ Research, references and structure for redoing [suhaspaunikar.framer.website](ht
   - **Sections:** work at Lenskart (two case studies, two more products) and concepts (fidle.app, Silicon Garden and four design concepts); a short About; Contact.
   - **Footer:** Silicon Garden, from pull request #8, loaded from `site/public/experiments/silicon-garden/footer.html`: the same scene without its own header, footer and tuning panel, and a plain scroll moves the page instead of zooming the tree. `footer.html?bg=0f0f0f` paints the garden's page in Capital Black to match the footer.
   - The fidle embeds are links that carry the whole effect stack (`lib/portfolio.ts`), so a visual can be opened and edited in fidle from that link.
-- **Earlier versions:** the edit suite moved to `/v1`; V2 to V7 are unchanged; V8 (`/v8`) is the main site as it was before the SAHI restyle. `/versions` lists all eight.
+- **Earlier versions:** the edit suite moved to `/v1`; V2 to V7 are unchanged; V8 (`/v8`) is the main site as it was before the SAHI restyle. `/versions` lists all nine.
+- **V9 (`/v9`), 7 Dec 2026: the Figma "Wireframe - 5" built with the taste in `taste/agentmail`.** Mono nav; a hero with an orange paper portfolio folder on a wireframe globe whose coordinates are the career years; **Shipped**, four folders (Pickup in Store, Claim Cashback, Progressive lens measurements, Handheld POS) that open a panel of outcomes with a drawn product mock; **Experiments**, a sideways row of builds and concepts; contact over a giant faint name. Code in [`site/components/home-v9/`](site/components/home-v9/), words in `data.ts` there. Claim Cashback and Handheld POS have no published numbers, so their folders say what was owned.
 - **Seven versions of the home page sit side by side.** The main navigation has a tab for each (one "Versions" tab on phones).
   - **`/` (V1):** the edit suite described below.
   - **`/v2`:** a long scrolling page that follows the design system of [agentmail.to](https://www.agentmail.to/) closely: warm near-black, paper panels, one orange and one blue, Figtree (standing in for Aeonik) with JetBrains Mono labels. Type runs 56 / 40 / 32 / 24 / 20 / 16 / 14px at regular weight with -1% tracking. Code in [`site/components/home/`](site/components/home/).
@@ -24,7 +25,8 @@ Research, references and structure for redoing [suhaspaunikar.framer.website](ht
     - **`/v6` AI-first:** "I design with AI in the loop, from first prompt to shipped product." Near-black, mono labels, one lime.
     - **`/v7` Senior, plainly:** "I take a product from an unclear problem to a measured result, and I use AI at every step." Serif on cream, deep green.
   - **`/v8` Grey and paper:** the first main site, before the SAHI restyle: paper tones, Figtree with mono labels, one orange. Code in [`site/components/home-v8/`](site/components/home-v8/).
-  - **`/versions`** lists all eight.
+  - **`/v9` Folders:** Wireframe 5 in the agentmail taste. Code in [`site/components/home-v9/`](site/components/home-v9/).
+  - **`/versions`** lists all nine.
 - **V1, the edit suite,** desktop and phone:
   - **Desktop:** an edit suite: a program monitor and a timeline that runs by year. The intro comes first, then three layers: companies at the bottom, the work done there in the middle, and experiments from the same period on top.
   - **Scrubbing:** drag along the years and the monitor cross-dissolves layer by layer. Click a clip to open its page.
@@ -72,9 +74,11 @@ References with "what to steal" → [`04-references.md`](research/04-references.
 ```
 README.md                          ← you are here
 site/                              the portfolio in code (Next.js 16 · TypeScript · Tailwind · shadcn)
-  app/                             routes: / (the main site), /v1 (the edit suite), /v2 to /v8 (the other home pages), /versions (the list of them), /lab/silicon-garden, /playground, placeholders for the other pages
+  app/                             routes: / (the main site), /v1 (the edit suite), /v2 to /v9 (the other home pages), /versions (the list of them), /lab/silicon-garden, /playground, placeholders for the other pages
   components/portfolio/            the main site at /, in the SAHI brand
   components/home-v8/              home page V8: the main site before the SAHI restyle
+  components/home-v9/              home page V9: Wireframe 5 in the agentmail taste
+taste/agentmail/                   the agentmail.to taste canvas (extract-taste skill)
   components/edit-suite/           home page V1 (/v1): monitor, timelines, export dialog
   components/home/                 home page V2: one file per section, shared type scale in ui.tsx
   components/home-v3/              home page V3
