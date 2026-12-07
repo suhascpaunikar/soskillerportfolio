@@ -13,8 +13,12 @@ Research, references and structure for redoing [suhaspaunikar.framer.website](ht
   - **Sections:** work at Lenskart (two case studies, two more products) and concepts (fidle.app, Silicon Garden and four design concepts); a short About; Contact.
   - **Footer:** Silicon Garden, from pull request #8, loaded from `site/public/experiments/silicon-garden/footer.html`: the same scene without its own header, footer and tuning panel, and a plain scroll moves the page instead of zooming the tree. `footer.html?bg=0f0f0f` paints the garden's page in Capital Black to match the footer.
   - The fidle embeds are links that carry the whole effect stack (`lib/portfolio.ts`), so a visual can be opened and edited in fidle from that link.
-- **Earlier versions:** the edit suite moved to `/v1`; V2 to V7 are unchanged; V8 (`/v8`) is the main site as it was before the SAHI restyle. `/versions` lists all nine.
+- **Earlier versions:** the edit suite moved to `/v1`; V2 to V7 are unchanged; V8 (`/v8`) is the main site as it was before the SAHI restyle. `/versions` lists all eleven.
 - **V9 (`/v9`), 7 Dec 2026: the Figma "Wireframe - 5" built with the taste in `taste/agentmail`.** Mono nav; a hero with an orange paper portfolio folder on a wireframe globe whose coordinates are the career years; **Shipped**, four folders (Pickup in Store, Claim Cashback, Progressive lens measurements, Handheld POS) that open a panel of outcomes with a drawn product mock; **Experiments**, a sideways row of builds and concepts; contact over a giant faint name. Code in [`site/components/home-v9/`](site/components/home-v9/), words in `data.ts` there. Claim Cashback and Handheld POS have no published numbers, so their folders say what was owned.
+- **V10 (`/v10`) and V11 (`/v11`), 7 Dec 2026: two more layouts in the same taste, with V9's words.** Neither repeats a layout from the Figma wireframes (hero options, a two-column card grid, the folder tabs).
+  - **V10, Index:** a side column holds the name, links, intro and a status card, and stays put on wide screens; beside it, shipped work is a numbered list whose rows open in place (the two written case studies show their own lede and numbers, read from `lib/case-studies`), then the builds in two columns, then contact on the page's one orange band. Code in [`site/components/home-v10/`](site/components/home-v10/).
+  - **V11, Inbox:** the home page as a mail app, a nod to what agentmail makes. Mailboxes (Inbox, Shipped, AI builds), search, and a reader; the pinned message is the intro, with an orange envelope where V9 had a folder. Arrow keys or J and K move through the list; the open message is kept in the address (`/v11/#pickup`); on phones it shows the reader or the list, like a mail app. Code in [`site/components/home-v11/`](site/components/home-v11/).
+  - The two share V9's words, case art and build art (`site/components/home-v9/`), so an edit there shows in all three.
 - **Seven versions of the home page sit side by side.** The main navigation has a tab for each (one "Versions" tab on phones).
   - **`/` (V1):** the edit suite described below.
   - **`/v2`:** a long scrolling page that follows the design system of [agentmail.to](https://www.agentmail.to/) closely: warm near-black, paper panels, one orange and one blue, Figtree (standing in for Aeonik) with JetBrains Mono labels. Type runs 56 / 40 / 32 / 24 / 20 / 16 / 14px at regular weight with -1% tracking. Code in [`site/components/home/`](site/components/home/).
@@ -26,7 +30,8 @@ Research, references and structure for redoing [suhaspaunikar.framer.website](ht
     - **`/v7` Senior, plainly:** "I take a product from an unclear problem to a measured result, and I use AI at every step." Serif on cream, deep green.
   - **`/v8` Grey and paper:** the first main site, before the SAHI restyle: paper tones, Figtree with mono labels, one orange. Code in [`site/components/home-v8/`](site/components/home-v8/).
   - **`/v9` Folders:** Wireframe 5 in the agentmail taste. Code in [`site/components/home-v9/`](site/components/home-v9/).
-  - **`/versions`** lists all nine.
+  - **`/v10` Index** and **`/v11` Inbox:** the same taste and words in two other layouts. Code in [`site/components/home-v10/`](site/components/home-v10/) and [`site/components/home-v11/`](site/components/home-v11/).
+  - **`/versions`** lists all eleven.
 - **V1, the edit suite,** desktop and phone:
   - **Desktop:** an edit suite: a program monitor and a timeline that runs by year. The intro comes first, then three layers: companies at the bottom, the work done there in the middle, and experiments from the same period on top.
   - **Scrubbing:** drag along the years and the monitor cross-dissolves layer by layer. Click a clip to open its page.
@@ -74,10 +79,12 @@ References with "what to steal" → [`04-references.md`](research/04-references.
 ```
 README.md                          ← you are here
 site/                              the portfolio in code (Next.js 16 · TypeScript · Tailwind · shadcn)
-  app/                             routes: / (the main site), /v1 (the edit suite), /v2 to /v9 (the other home pages), /versions (the list of them), /lab/silicon-garden, /playground, placeholders for the other pages
+  app/                             routes: / (the main site), /v1 (the edit suite), /v2 to /v11 (the other home pages), /versions (the list of them), /lab/silicon-garden, /playground, placeholders for the other pages
   components/portfolio/            the main site at /, in the SAHI brand
   components/home-v8/              home page V8: the main site before the SAHI restyle
-  components/home-v9/              home page V9: Wireframe 5 in the agentmail taste
+  components/home-v9/              home page V9: Wireframe 5 in the agentmail taste (its words and art are shared with V10 and V11)
+  components/home-v10/             home page V10: the index layout
+  components/home-v11/             home page V11: the inbox layout
 taste/agentmail/                   the agentmail.to taste canvas (extract-taste skill)
   components/edit-suite/           home page V1 (/v1): monitor, timelines, export dialog
   components/home/                 home page V2: one file per section, shared type scale in ui.tsx

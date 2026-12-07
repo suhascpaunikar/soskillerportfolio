@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
+/* Screens tall enough for a sticky side column (home page V10). */
+@custom-variant tall (@media (min-height: 780px));
 
 /* shadcn/ui tokens, mapped to the edit-suite palette (dark only). */
 :root {
@@ -296,8 +298,10 @@ dialog::backdrop {
   color: #0f0f0f;
 }
 
-/* Home page (v9): the taste in taste/agentmail, its values copied as they are. */
-.v9 {
+/* Home pages V9 to V11: the taste in taste/agentmail, its values copied as they are. */
+.v9,
+.v10,
+.v11 {
   --taste-ground: #111010;
   --taste-panel: #1f1e1e;
   --taste-panel-warm: #272320;
@@ -313,7 +317,9 @@ dialog::backdrop {
   --taste-mono: "JetBrains Mono Variable", ui-monospace, monospace;
   --taste-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
-.v9 ::selection {
+.v9 ::selection,
+.v10 ::selection,
+.v11 ::selection {
   background: #ff660055;
 }
 /* Paper grain for the orange and paper objects. */
@@ -335,6 +341,38 @@ dialog::backdrop {
 }
 @media (prefers-reduced-motion: reduce) {
   .v9-in {
+    animation: none;
+  }
+}
+/* V10: an index row opens by growing its grid row from 0fr to 1fr. */
+.v10-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--taste-ease);
+}
+.v10-fold[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+/* V11: the status dot blinks twice, then rests. */
+@keyframes v11-blink {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  80%,
+  90% {
+    opacity: 0.2;
+  }
+}
+.v11-blink {
+  animation: v11-blink 2.4s linear 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v10-fold {
+    transition: none;
+  }
+  .v11-blink {
     animation: none;
   }
 }

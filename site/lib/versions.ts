@@ -9,4 +9,6 @@ export const VERSIONS = [
   { href: "/v7", label: "V7", name: "Senior, plainly", line: "Senior product designer, led by ownership. Calm serif on cream." },
   { href: "/v8", label: "V8", name: "Grey and paper", line: "The first main site: grey fidle visuals, a timeline, Lenskart work and the Silicon Garden footer." },
   { href: "/v9", label: "V9", name: "Folders", line: "Wireframe 5 in the agentmail taste: shipped work in folders, experiments in a sideways row." },
+  { href: "/v10", label: "V10", name: "Index", line: "The agentmail taste as an index: the intro stays put on the left, numbered work opens in place on the right, contact on an orange band." },
+  { href: "/v11", label: "V11", name: "Inbox", line: "The agentmail taste as a mail app: every project is a message, with mailboxes, search and a reader." },
 ] as const;
