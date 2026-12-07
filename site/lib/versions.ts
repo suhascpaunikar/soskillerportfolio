@@ -8,4 +8,5 @@ export const VERSIONS = [
   { href: "/v6", label: "V6", name: "AI-first", line: "Senior product designer, led by the AI workflow. Dark and mono." },
   { href: "/v7", label: "V7", name: "Senior, plainly", line: "Senior product designer, led by ownership. Calm serif on cream." },
   { href: "/v8", label: "V8", name: "Grey and paper", line: "The first main site: grey fidle visuals, a timeline, Lenskart work and the Silicon Garden footer." },
+  { href: "/v9", label: "V9", name: "Folders", line: "Wireframe 5 in the agentmail taste: shipped work in folders, experiments in a sideways row." },
 ] as const;

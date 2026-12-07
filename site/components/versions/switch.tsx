@@ -10,7 +10,7 @@ const TONES = {
 
 /**
  * Links to every version of the home page. On wide screens it is a row of pills;
- * on phones, where eight pills do not fit, it is one link to the list of versions.
+ * on phones, where nine pills do not fit, it is one link to the list of versions.
  */
 export function VersionSwitch({ current, tone = "light", className }: { current: string; tone?: keyof typeof TONES; className?: string }) {
   const t = TONES[tone];
