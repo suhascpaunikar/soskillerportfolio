@@ -5,7 +5,7 @@ import { EMAIL } from "@/lib/career";
 import { cn } from "@/lib/utils";
 
 import { Button } from "./button";
-import { FOCUS, WRAP } from "./ui";
+import { FOCUS, HIT, WRAP } from "./ui";
 
 const NAV = [
   { href: "#work", label: "Work" },
@@ -17,7 +17,7 @@ const NAV = [
 export function Header() {
   return (
     <header className={cn(WRAP, "flex h-[72px] items-center justify-between gap-4")}>
-      <Link href="/" className={cn("flex items-center gap-2.5 rounded text-capital-black no-underline", FOCUS)}>
+      <Link href="/" className={cn("flex items-center gap-2.5 rounded text-capital-black no-underline", HIT, FOCUS)}>
         <Mark className="size-6 text-capital-purple" />
         <span className="whitespace-nowrap text-lg font-medium leading-none tracking-[-0.01em]">Suhas Paunikar</span>
       </Link>

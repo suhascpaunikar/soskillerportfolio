@@ -5,7 +5,8 @@ import { EMAIL } from "@/lib/career";
 import { Identity } from "./identity";
 import { NAV } from "./primary-nav";
 
-const LINK = "rounded text-sm text-muted-foreground no-underline outline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-playhead";
+/* The invisible ::after gives each short link a larger tap area, up to its neighbours. */
+const LINK = "relative after:absolute after:-inset-x-2.5 after:-inset-y-[5px] rounded text-sm text-muted-foreground no-underline outline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-playhead";
 
 /** The footer on inside pages: who made it, where else to go, how to write. */
 export function SiteFooter() {

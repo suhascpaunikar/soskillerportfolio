@@ -18,6 +18,7 @@ export function CopyEmail() {
 
   return (
     <Button
+      className="relative after:absolute after:inset-x-0 after:-inset-y-1"
       onClick={() => {
         navigator.clipboard?.writeText(EMAIL).catch(() => undefined);
         setCopied(true);

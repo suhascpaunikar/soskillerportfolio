@@ -25,3 +25,35 @@
     padding-right: 48px;
   }
 }
+
+/* On the main site only (?bg=, which sets .on-main; V8 keeps its layout):
+   keep the words clear of the stage list, the controls and the edge of the wafer. */
+@media (max-width: 760px) {
+  .on-main h1 br:nth-of-type(2),
+  .on-main .intro p br,
+  .on-main .intro p br:last-child {
+    display: inline;
+  }
+  .on-main .scene-tag {
+    bottom: 36px;
+  }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  .on-main .orbit-hint {
+    left: 0;
+    transform: none;
+  }
+  .on-main .scene-tag {
+    bottom: 60px;
+  }
+  .on-main .stage-rail ol {
+    margin: 17px 0 14px;
+  }
+  .on-main .stage-rail li {
+    height: 30px;
+  }
+  .on-main .stage-rail li:not(:last-child)::after {
+    top: 19px;
+    height: 21px;
+  }
+}

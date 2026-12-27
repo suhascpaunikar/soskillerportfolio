@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { VISUALS, type VisualId } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
-import { FOCUS, LABEL } from "./ui";
+import { FOCUS, HIT, LABEL } from "./ui";
 
 const KEY = "portfolio:hero-visual";
 
@@ -17,6 +17,7 @@ const KEY = "portfolio:hero-visual";
  */
 export function HeroVisual() {
   const [id, setId] = useState<VisualId>("metal");
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let next: string | null = null;
@@ -29,6 +30,16 @@ export function HeroVisual() {
     // Reading the saved choice has to wait until after hydration; the server always renders the first visual.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (found) setId(found.id);
+
+    // The embed runs its own shader code, so it starts once the page itself has loaded,
+    // and only the chosen visual is ever fetched.
+    const start = () => setReady(true);
+    if (document.readyState === "complete") {
+      start();
+      return;
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
   }, []);
 
   const choose = (next: VisualId) => {
@@ -48,7 +59,7 @@ export function HeroVisual() {
         <p aria-hidden="true" className={cn("absolute inset-0 m-0 flex items-center justify-center", LABEL, "text-grey-400")}>
           Loading the visual…
         </p>
-        <iframe key={visual.id} src={visual.src} title={`${visual.effect}, a grey visual made in fidle.app`} className="absolute inset-0 size-full border-0" />
+        {ready && <iframe key={visual.id} src={visual.src} title={`${visual.effect}, a grey visual made in fidle.app`} className="absolute inset-0 size-full border-0" />}
       </div>
       <figcaption className="flex flex-wrap items-center justify-between gap-3">
         <div role="group" aria-label="Choose the visual" className="flex rounded-full bg-grey-100 p-1">
@@ -59,7 +70,7 @@ export function HeroVisual() {
               aria-pressed={v.id === id}
               onClick={() => choose(v.id)}
               className={cn(
-                "h-8 cursor-pointer rounded-full border-0 px-3.5 text-sm font-medium transition-colors",
+                "relative h-8 cursor-pointer rounded-full border-0 px-3.5 text-sm font-medium transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5",
                 v.id === id ? "bg-white text-capital-black shadow-[0_1px_3px_rgb(15_15_15/0.12)]" : "bg-transparent text-grey-500 hover:text-capital-black",
                 FOCUS,
                 "outline-offset-2",
@@ -69,7 +80,7 @@ export function HeroVisual() {
             </button>
           ))}
         </div>
-        <a href="https://fidle.app" target="_blank" rel="noreferrer" className={cn("flex items-center gap-1 rounded no-underline hover:text-capital-purple", LABEL, FOCUS)}>
+        <a href="https://fidle.app" target="_blank" rel="noreferrer" className={cn("flex items-center gap-1 rounded no-underline hover:text-capital-purple", HIT, LABEL, FOCUS)}>
           Made in fidle.app, which I built <ArrowUpRight className="size-3.5" aria-hidden="true" />
           <span className="sr-only">(opens in a new tab)</span>
         </a>

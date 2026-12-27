@@ -20,7 +20,7 @@ function Timeline() {
       <p className={cn("m-0", LABEL)}>Where I’ve worked</p>
       <ol className="m-0 mt-3 grid list-none grid-cols-2 gap-x-4 gap-y-5 p-0 sm:flex sm:gap-1.5">
         {PLACES.map((p, i) => (
-          <li key={p.id} style={{ flexGrow: Math.min(p.e, TOTAL) - Math.max(p.s, start) }} className="min-w-0 sm:basis-0">
+          <li key={p.id} style={{ flexGrow: Math.min(p.e, TOTAL) - Math.max(p.s, start) }} className="min-w-0 sm:min-w-fit sm:basis-0">
             <div aria-hidden="true" className="flex h-1.5 flex-col justify-end sm:h-[21px]">
               <i
                 style={{ "--rise": `${i * 5}px` } as CSSProperties}
@@ -30,7 +30,7 @@ function Timeline() {
                 )}
               />
             </div>
-            <p className="m-0 mt-3 truncate text-[17px] font-medium leading-none tracking-[-0.01em] text-capital-black">{p.name}</p>
+            <p className="m-0 -mb-1 mt-3 truncate pb-1 text-[17px] font-medium leading-none tracking-[-0.01em] text-capital-black">{p.name}</p>
             <p className="m-0 mt-1.5 truncate text-sm leading-[1.3] text-grey-600">{p.role}</p>
             <p className="m-0 mt-1 truncate text-[13px] leading-[1.3] text-grey-500">{p.dates}</p>
           </li>

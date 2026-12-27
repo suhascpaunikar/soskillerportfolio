@@ -22,6 +22,9 @@ const labels=['water it','a little more','keep going','one last drop','in bloom'
 const descriptions=['Every ecosystem<br>starts somewhere.','Three leaves unfold<br>on the first stem.','Two side shoots<br>put out leaves.','New forks spread<br>from the trunk.','Intelligence blooms.<br>Branch tips glow.'];
 const announcements=['','Three leaves unfold on the sapling.','The sapling grows two side branches.','New forks extend and the first crown opens.','Fully grown. Silver roots rise into blue-white branches.'];
 function announce(message){$('#announcement').textContent=message;}
+// Out of view, the scene stops drawing; it picks up again when it scrolls back in.
+let onScreen=true;
+if(globalThis.IntersectionObserver)new IntersectionObserver(entries=>{onScreen=entries.at(-1).isIntersecting;if(onScreen)requestDraw();}).observe(scene);
 function requestDraw(){dirty=true;if(!raf)raf=requestAnimationFrame(frame);}
 function resize(){const box=scene.getBoundingClientRect();width=box.width;height=box.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);unit=Math.min(width/710,height/560);requestDraw();}
 new ResizeObserver(resize).observe(scene);
@@ -342,7 +345,7 @@ function frame(now){raf=0;const dt=Math.min(50,now-lastTime||16);lastTime=now;le
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);drawWafer(now);drawRootReflection();drawTree(now);drawRain(now);
  const activity=now-waterAt<1600||now-stageAt<1600;dirty=false;
  // Static reduced-motion scenes render only on interaction.
- if(moving||activity||(!reduced&&!document.hidden)){raf=requestAnimationFrame(frame);}
+ if(onScreen&&(moving||activity||(!reduced&&!document.hidden))){raf=requestAnimationFrame(frame);}
 }
 function updateUI(){
  $('#stageNumber').textContent=String(stage).padStart(2,'0');$('#stageDescription').innerHTML=descriptions[stage];$('#stages').querySelectorAll('li').forEach((li,i)=>{li.className=i===stage?'current':i<stage?'done':'';if(i===stage)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});

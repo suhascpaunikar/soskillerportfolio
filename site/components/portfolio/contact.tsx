@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 import { Button, button } from "./button";
 import { CONTACT } from "./copy";
-import { DISPLAY, LABEL, WRAP } from "./ui";
+import { DISPLAY, HIT, LABEL, WRAP } from "./ui";
 
 /** Contact, the page's big brand moment: white on Capital Purple. */
 export function Contact() {
@@ -24,7 +24,7 @@ export function Contact() {
         <div className="mt-10 flex flex-col justify-between gap-8 lg:mt-14 lg:flex-row lg:items-end">
           <a
             href={`mailto:${EMAIL}`}
-            className="flex w-fit items-center gap-2 rounded text-[22px] leading-[1.1] tracking-[-0.01em] text-white underline decoration-brand-300/70 underline-offset-[6px] [overflow-wrap:anywhere] outline-offset-4 hover:decoration-white focus-visible:outline-2 focus-visible:outline-white sm:text-2xl lg:text-4xl"
+            className={cn("flex w-fit items-center gap-2 rounded text-[22px] leading-[1.1] tracking-[-0.01em] text-white underline decoration-brand-300/70 underline-offset-[6px] [overflow-wrap:anywhere] outline-offset-4 hover:decoration-white focus-visible:outline-2 focus-visible:outline-white sm:text-2xl lg:text-4xl", HIT)}
           >
             {EMAIL}
             <ArrowUpRight className="size-6 shrink-0 lg:size-8" strokeWidth={1.5} aria-hidden="true" />

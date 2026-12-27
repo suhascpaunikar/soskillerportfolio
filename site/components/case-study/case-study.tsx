@@ -58,7 +58,8 @@ export function CaseStudyPage({ study: source }: { study: CaseStudy }) {
   ];
 
   return (
-    <div className="min-h-dvh bg-app">
+    // Links and buttons keep clear of the sticky header when the keyboard brings them into view.
+    <div className="min-h-dvh bg-app [&_a]:scroll-mt-[72px] [&_button]:scroll-mt-[72px]">
       <a
         href={`#${anchor("main")}`}
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#141416]"
@@ -73,7 +74,7 @@ export function CaseStudyPage({ study: source }: { study: CaseStudy }) {
           <header className={`${SHELL} pb-10 pt-7 lg:pb-12 lg:pt-9`}>
             <Link
               href="/"
-              className="mb-7 hidden w-fit items-center gap-1.5 rounded font-mono text-xs text-muted-foreground no-underline outline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-playhead lg:flex"
+              className="relative mb-7 hidden w-fit items-center gap-1.5 rounded font-mono text-xs text-muted-foreground no-underline outline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-playhead after:absolute after:inset-x-0 after:-inset-y-3 lg:flex"
             >
               <ArrowLeft className="size-3.5" aria-hidden="true" />
               Back to the edit
@@ -116,7 +117,7 @@ export function CaseStudyPage({ study: source }: { study: CaseStudy }) {
                 </h2>
                 <a
                   href={`#${anchor(study.chapters[0].id)}`}
-                  className="flex items-center gap-1.5 rounded font-mono text-[11px] uppercase tracking-[0.06em] text-muted-foreground no-underline outline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-playhead"
+                  className="relative flex items-center gap-1.5 rounded font-mono text-[11px] uppercase tracking-[0.06em] text-muted-foreground no-underline outline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-playhead after:absolute after:inset-x-0 after:-inset-y-3.5"
                 >
                   Director’s cut · {minutes} min read
                   <ArrowDown className="size-3" aria-hidden="true" />
@@ -179,11 +180,11 @@ export function CaseStudyPage({ study: source }: { study: CaseStudy }) {
               <p className="m-0 text-[15px] leading-normal text-soft">The trade-offs, the dead ends and what didn’t ship. I’m happy to walk you through it.</p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <a href={`mailto:${EMAIL}`} className="rounded font-mono text-sm text-white underline decoration-[#4b4b55] underline-offset-[5px] outline-offset-4 focus-visible:outline-2 focus-visible:outline-playhead">
+              <a href={`mailto:${EMAIL}`} className="relative rounded font-mono text-sm text-white underline decoration-[#4b4b55] underline-offset-[5px] outline-offset-4 focus-visible:outline-2 focus-visible:outline-playhead after:absolute after:inset-x-0 after:-inset-y-2">
                 {EMAIL}
               </a>
               <CopyEmail />
-              <Link href="/resume" className={buttonVariants()}>
+              <Link href="/resume" className={buttonVariants({ className: "relative after:absolute after:inset-x-0 after:-inset-y-1" })}>
                 Résumé
               </Link>
             </div>

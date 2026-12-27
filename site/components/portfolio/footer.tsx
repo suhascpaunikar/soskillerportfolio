@@ -4,12 +4,15 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 import { GARDEN } from "./copy";
-import { LABEL, WRAP } from "./ui";
+import { HIT, LABEL, WRAP } from "./ui";
 
 /** Static files are not prefixed by Next, so the garden's address needs the Pages base path. */
 const BASE = process.env.PAGES_BASE_PATH ?? "";
 
-const LINK = "flex w-fit items-center gap-1.5 rounded no-underline outline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white";
+const LINK = cn(
+  HIT,
+  "flex w-fit items-center gap-1.5 rounded no-underline outline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white",
+);
 
 /** The footer on Capital Black: Silicon Garden, a 3D experiment, then the small print. */
 export function Footer() {

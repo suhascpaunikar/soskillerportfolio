@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e0c"><meta name="description" content="A small experiment in digital cultivation. Water a silicon wafer, grow a living point-cloud tree, and explore it in three dimensions."><title>Silicon Garden — portfolio footer</title><link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="footer.css?v=2"><script>/* ?bg=0f0f0f paints the page behind the garden, so it matches the footer around the frame. */(function(){var m=/[?&]bg=([0-9a-f]{6})(?:&|$)/i.exec(location.search);if(m)document.documentElement.style.setProperty("--bg","#"+m[1]);})();</script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e0c"><meta name="description" content="A small experiment in digital cultivation. Water a silicon wafer, grow a living point-cloud tree, and explore it in three dimensions."><title>Silicon Garden — portfolio footer</title><link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="footer.css?v=3"><script>/* ?bg=0f0f0f paints the page behind the garden, so it matches the footer around the frame. */(function(){var m=/[?&]bg=([0-9a-f]{6})(?:&|$)/i.exec(location.search);if(m)document.documentElement.style.setProperty("--bg","#"+m[1]),document.documentElement.classList.add("on-main");})();</script></head>
 <body class="in-footer">
 <div class="page">
 <header><a class="wordmark" href="./" aria-label="Silicon Garden home"><span class="brand-icon" aria-hidden="true">✳</span> SILICON GARDEN</a><span class="header-note">AN EXPERIMENT IN DIGITAL CULTIVATION</span><div class="header-actions"><button type="button" id="toolcraft-toggle" aria-controls="toolcraft-panel" aria-expanded="false">Toolcraft</button><button class="text-button" id="about">Field notes <span aria-hidden="true">+</span></button></div></header>
-<main>
+<main aria-label="Silicon Garden">
 <section class="experience" aria-label="Interactive silicon garden">
 <div class="intro"><div class="eyebrow"><span class="live-dot"></span> ORGANIC INTELLIGENCE</div><h1>From silicon.<br>Something<br><em>alive.</em></h1><p>A little water. A little wonder.<br>See what grows between<br>nature and machine.</p><button class="preview-link" id="bloom">See it in bloom <span aria-hidden="true">✳</span></button></div>
 <div class="scene" id="scene" data-variation="silver"><canvas id="garden" tabindex="0" role="img" aria-label="A rotatable three-dimensional silicon garden. Drag to orbit, use arrow keys to rotate, and plus or minus to zoom."></canvas><div class="scene-tag"><span class="crosshair">+</span><span id="specimen">SILICON SUBSTRATE<br><span class="subtle">300 mm · pure possibility</span></span></div><div class="orbit-hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><path d="M12 2v20M2 12h20" opacity=".4"/></svg> DRAG TO ROTATE <span>·</span> SCROLL TO ZOOM</div></div>
@@ -27,5 +27,5 @@ addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)e.stopImmediatePropagatio
 <script src="wafer-optics.js?v=10"></script>
 <script src="silver-canopy.js?v=2"></script>
 <script src="point-tree.js?v=9"></script>
-<script type="module" src="garden.js?v=10"></script>
+<script type="module" src="garden.js?v=11"></script>
 </body></html>
