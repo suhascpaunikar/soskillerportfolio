@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 
-import { ComingSoon } from "@/components/coming-soon";
+import { Now } from "@/components/lab-now/now";
 
-export const metadata: Metadata = { title: "Now" };
+export const metadata: Metadata = {
+  title: "Now",
+  description: "What Suhas Paunikar, a product designer, is working on, building and looking for at the moment.",
+};
 
 export default function Page() {
-  return (
-    <ComingSoon
-      eyebrow="NOW"
-      title="Now"
-      line="What I’m working on, learning and looking for this month, and how to book a 20-minute call."
-    />
-  );
+  return <Now />;
 }
