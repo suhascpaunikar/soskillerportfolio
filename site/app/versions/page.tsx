@@ -2,9 +2,10 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { NOINDEX } from "@/lib/site";
 import { VERSIONS } from "@/lib/versions";
 
-export const metadata: Metadata = { title: "Versions" };
+export const metadata: Metadata = { title: "Versions", robots: NOINDEX };
 
 /** Every version of the home page, to compare side by side. */
 export default function Page() {

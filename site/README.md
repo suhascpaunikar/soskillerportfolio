@@ -52,6 +52,17 @@ Both case studies are content files rendered by one template, so they share a sk
 - **Template:** `components/case-study/` (page, blocks, picture slot, chapter list). The header and footer shared with future pages are in `components/site/`.
 - **A third study:** add a content file, list it in `lib/case-studies/index.ts`, and add a route in `app/work/<slug>/page.tsx` like the existing two.
 
+## Sharing and search
+
+- **Address:** `SITE_URL` in `lib/site.ts` is the only place the site's address is written. For a custom domain, change that line.
+- **Titles, descriptions, canonicals and link previews:** `pageMetadata()` in `lib/site.ts` makes all of them for a page. `app/page.tsx` and the two case studies use it; a new page can too: `export const metadata = pageMetadata({ path: "/about", title: "About", description: "…" })`.
+- **Sitemap and llms.txt** both list the pages in `lib/pages.ts`. `/about`, `/resume`, `/lab` and `/now` wait there as commented lines; uncomment each one when its page is built.
+- **Preview pictures** are in `public/og/`, made from the built site by `node scripts/preview-images.mjs` (how to run it is at the top of that file). Run it again if the headline or the case study numbers change.
+- **Hidden from search:** `/v1` to `/v11`, `/versions` and `/playground` carry a noindex tag. Don't block them in robots.txt: crawlers have to open a page to see the tag.
+- **robots.txt** does nothing while the site is under `/soskillerportfolio/`, because crawlers only read it at the root of a domain. It starts to work with a custom domain.
+- **Pages build only:** files named `*.pages.ts` (sitemap.xml, robots.txt, llms.txt) are left out of the normal build; `next.config.ts` says why.
+- **404:** `app/not-found.tsx` is exported as `404.html`, which GitHub Pages serves for any missing address.
+
 ## Structure
 
 ```

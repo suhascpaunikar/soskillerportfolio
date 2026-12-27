@@ -8,14 +8,9 @@ import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: {
-    default: "Suhas Paunikar · Product designer",
-    template: "%s · Suhas Paunikar",
-  },
-  description:
-    "Product designer for commerce, retail and AI tools, most recently at Lenskart. I used to cut films. Now I cut checkout flows.",
-};
+import { SITE_METADATA } from "@/lib/site";
+
+export const metadata: Metadata = SITE_METADATA;
 
 export const viewport: Viewport = {
   themeColor: "#0d0d0f",

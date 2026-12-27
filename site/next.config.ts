@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
     basePath: pagesBasePath,
     trailingSlash: true,
     images: { unoptimized: true },
+    // Adds the *.pages.ts files: sitemap.xml, robots.txt and llms.txt. Static export only accepts them with
+    // `dynamic = "force-static"`, which a build with Cache Components refuses.
+    pageExtensions: ["pages.ts", "tsx", "ts", "jsx", "js"],
   }),
   turbopack: {
     rules: {
