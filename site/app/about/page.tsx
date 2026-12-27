@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 
-import { ComingSoon } from "@/components/coming-soon";
+import { AboutPage } from "@/components/about-resume/about-page";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = {
+  title: "About",
+  description: "Suhas Paunikar edited films at OML and started a cloud kitchen before designing products at Ting and Lenskart. What each one taught.",
+};
 
 export default function Page() {
-  return (
-    <ComingSoon
-      eyebrow="PREVIOUSLY ON…"
-      title="About"
-      line="Seven seasons: film editor, cloud-kitchen founder, product designer. One card each, with what it taught me."
-    />
-  );
+  return <AboutPage />;
 }

@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 
-import { ComingSoon } from "@/components/coming-soon";
+import { ResumePage } from "@/components/about-resume/resume-page";
 
-export const metadata: Metadata = { title: "Résumé" };
+import "./print.css";
+
+export const metadata: Metadata = {
+  title: "Résumé",
+  description: "Résumé of Suhas Paunikar, product designer: experience at Lenskart and Ting, measured results, skills and contact.",
+};
 
 export default function Page() {
-  return (
-    <ComingSoon
-      eyebrow="RÉSUMÉ"
-      title="Résumé"
-      line="Six years across OML, Ting and Lenskart, readable here without downloading a PDF."
-    />
-  );
+  return <ResumePage />;
 }

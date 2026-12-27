@@ -1,0 +1,26 @@
+/*
+ * Print rules for /resume that utilities can't reach: the sheet, and the site's dark page colour.
+ * Everything is scoped to .resume (or its named page), so other routes print as before.
+ * Sizes and spacing are print: utilities in components/about-resume/resume-page.tsx.
+ */
+@page resume {
+  margin: 12mm 14mm;
+}
+
+@media print {
+  .resume {
+    page: resume;
+  }
+  html:has(.resume),
+  html:has(.resume) body {
+    min-height: 0;
+    height: auto;
+    background: #fff;
+    color-scheme: light;
+  }
+  .resume h2,
+  .resume h3,
+  .resume h4 {
+    break-after: avoid;
+  }
+}
